@@ -1,0 +1,152 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+<meta name="robots" content="noindex">
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - opes/UmbrellasExpansion.h</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory opes">opes</a> - UmbrellasExpansion.h<span style="font-size: 80%;"> (source / <a href="UmbrellasExpansion.h.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">4</td>
+            <td class="headerCovTableEntry"><a href="#L57" title="goto first Hit line">4</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-26 11:16:55</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">2</td>
+            <td class="headerCovTableEntry">2</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2020-2021 of Michele Invernizzi.</span>
+<span id="L3"><span class="lineNum">       3</span>                 : </span>
+<span id="L4"><span class="lineNum">       4</span>                 :    This file is part of the OPES plumed module.</span>
+<span id="L5"><span class="lineNum">       5</span>                 : </span>
+<span id="L6"><span class="lineNum">       6</span>                 :    The OPES plumed module is free software: you can redistribute it and/or modify</span>
+<span id="L7"><span class="lineNum">       7</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L8"><span class="lineNum">       8</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L9"><span class="lineNum">       9</span>                 :    (at your option) any later version.</span>
+<span id="L10"><span class="lineNum">      10</span>                 : </span>
+<span id="L11"><span class="lineNum">      11</span>                 :    The OPES plumed module is distributed in the hope that it will be useful,</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L13"><span class="lineNum">      13</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L14"><span class="lineNum">      14</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L15"><span class="lineNum">      15</span>                 : </span>
+<span id="L16"><span class="lineNum">      16</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L19"><span class="lineNum">      19</span>                 : #ifndef __PLUMED_opes_UmbrellasExpansion_h</span>
+<span id="L20"><span class="lineNum">      20</span>                 : #define __PLUMED_opes_UmbrellasExpansion_h</span>
+<span id="L21"><span class="lineNum">      21</span>                 : </span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;ExpansionCVs.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : </span>
+<span id="L24"><span class="lineNum">      24</span>                 : namespace PLMD {</span>
+<span id="L25"><span class="lineNum">      25</span>                 : namespace opes {</span>
+<span id="L26"><span class="lineNum">      26</span>                 : </span>
+<span id="L27"><span class="lineNum">      27</span>                 : /*</span>
+<span id="L28"><span class="lineNum">      28</span>                 : \ingroup INHERIT</span>
+<span id="L29"><span class="lineNum">      29</span>                 : Base class for the ECVs made of parabolic umbrellas, Delta u_k = sum_j ((cv_j-center_kj)/sigma_kj)^2/2</span>
+<span id="L30"><span class="lineNum">      30</span>                 : The parameters of the states are the centers, states_.par[j*size+k], followed by the inverse of the sigmas,</span>
+<span id="L31"><span class="lineNum">      31</span>                 : states_.par[(ncv+j)*size+k]. The unbiased state of ADD_P0 is the first one, and has zero inverse sigma.</span>
+<span id="L32"><span class="lineNum">      32</span>                 : */</span>
+<span id="L33"><span class="lineNum">      33</span>                 : </span>
+<span id="L34"><span class="lineNum">      34</span>                 : class UmbrellasExpansion:</span>
+<span id="L35"><span class="lineNum">      35</span>                 :   public ExpansionCVs {</span>
+<span id="L36"><span class="lineNum">      36</span>                 : private:</span>
+<span id="L37"><span class="lineNum">      37</span>                 :   double barrier_;</span>
+<span id="L38"><span class="lineNum">      38</span>                 :   bool add_P0_;</span>
+<span id="L39"><span class="lineNum">      39</span>                 :   bool lower_only_;</span>
+<span id="L40"><span class="lineNum">      40</span>                 : /// Add the label of the unbiased state, if ADD_P0</span>
+<span id="L41"><span class="lineNum">      41</span>                 :   std::vector&lt;std::string&gt; addLabelP0(std::vector&lt;std::string&gt;) const;</span>
+<span id="L42"><span class="lineNum">      42</span>                 : /// Distance from the center in units of sigma, zero if it should not contribute. PBC might be present</span>
+<span id="L43"><span class="lineNum">      43</span>                 :   template&lt;bool periodic&gt; inline double distance(const unsigned j,const double cv_j,const double center,const double inv_sigma) const;</span>
+<span id="L44"><span class="lineNum">      44</span>                 :   template&lt;bool periodic&gt; void addDeltaU(const ExpansionStates&amp;,const std::size_t,const unsigned,const unsigned,const double,double*) const;</span>
+<span id="L45"><span class="lineNum">      45</span>                 :   template&lt;bool periodic&gt; double sumForces(const ExpansionStates&amp;,const std::size_t,const unsigned,const unsigned,const double,const double*) const;</span>
+<span id="L46"><span class="lineNum">      46</span>                 : </span>
+<span id="L47"><span class="lineNum">      47</span>                 : protected:</span>
+<span id="L48"><span class="lineNum">      48</span>                 :   std::vector&lt;std::vector&lt;double&gt;&gt; centers_; //centers_[cv][umbrella]</span>
+<span id="L49"><span class="lineNum">      49</span>                 :   void setUmbrellas(const std::vector&lt;std::vector&lt;double&gt;&gt;&amp; sigmas); //centers_ must be already set</span>
+<span id="L50"><span class="lineNum">      50</span>                 :   void printUmbrellasInfo(const std::string&amp; more_info=&quot;&quot;); //to the log</span>
+<span id="L51"><span class="lineNum">      51</span>                 : </span>
+<span id="L52"><span class="lineNum">      52</span>                 : public:</span>
+<span id="L53"><span class="lineNum">      53</span>                 :   explicit UmbrellasExpansion(const ActionOptions&amp;);</span>
+<span id="L54"><span class="lineNum">      54</span>                 :   static void registerKeywords(Keywords&amp;);</span>
+<span id="L55"><span class="lineNum">      55</span>                 :   void calculateDeltaU(const ExpansionStates&amp;,const unsigned,const unsigned,const double*,double*) const override;</span>
+<span id="L56"><span class="lineNum">      56</span>                 :   void addForces(const ExpansionStates&amp;,const unsigned,const unsigned,const double*,const double*,double*) const override;</span>
+<span id="L57"><span class="lineNum">      57</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        1517 :   bool hasBarrier() const override {</span></span>
+<span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">           1517 :     return true;</span></span>
+<span id="L59"><span class="lineNum">      59</span>                 :   };</span>
+<span id="L60"><span class="lineNum">      60</span> <span class="tlaGNC">             54 :   double getBarrier() const override {</span></span>
+<span id="L61"><span class="lineNum">      61</span> <span class="tlaGNC">             54 :     return barrier_/kbt_;</span></span>
+<span id="L62"><span class="lineNum">      62</span>                 :   };</span>
+<span id="L63"><span class="lineNum">      63</span>                 :   bool hasNlist() const override;</span>
+<span id="L64"><span class="lineNum">      64</span>                 :   void calculateDerivatives(const double*,std::vector&lt;double&gt;&amp;) const override;</span>
+<span id="L65"><span class="lineNum">      65</span>                 :   void calculateMaxGain(const double*,const std::vector&lt;double&gt;&amp;,const std::vector&lt;double&gt;&amp;,const unsigned,std::vector&lt;double&gt;&amp;) const override;</span>
+<span id="L66"><span class="lineNum">      66</span>                 :   std::vector&lt;std::string&gt; getLambdas(const bool old_labels) const override;</span>
+<span id="L67"><span class="lineNum">      67</span>                 :   void initECVs_observ(const std::vector&lt;double&gt;&amp;,const unsigned,const unsigned) override;</span>
+<span id="L68"><span class="lineNum">      68</span>                 :   void initECVs_restart(const std::vector&lt;std::string&gt;&amp;) override;</span>
+<span id="L69"><span class="lineNum">      69</span>                 : };</span>
+<span id="L70"><span class="lineNum">      70</span>                 : </span>
+<span id="L71"><span class="lineNum">      71</span>                 : }</span>
+<span id="L72"><span class="lineNum">      72</span>                 : }</span>
+<span id="L73"><span class="lineNum">      73</span>                 : </span>
+<span id="L74"><span class="lineNum">      74</span>                 : #endif</span>
+<span id="L75"><span class="lineNum">      75</span>                 : </span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+<meta name="robots" content="noindex">
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - tools/RationalSwitch.h</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory tools">tools</a> - RationalSwitch.h<span style="font-size: 80%;"> (source / <a href="RationalSwitch.h.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryMed">83.9&nbsp;%</td>
+            <td class="headerCovTableEntry">62</td>
+            <td class="headerCovTableEntry"><a href="#L106" title="goto first Hit line">52</a></td>
+            <td class="headerCovTableEntry"><a href="#L253" title="goto first Missed line">10</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-26 11:16:55</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryMed">82.5&nbsp;%</td>
+            <td class="headerCovTableEntry">40</td>
+            <td class="headerCovTableEntry">33</td>
+            <td class="headerCovTableEntry">7</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #ifndef __PLUMED_tools_RationalSwitch_h</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #define __PLUMED_tools_RationalSwitch_h</span>
+<span id="L24"><span class="lineNum">      24</span>                 : </span>
+<span id="L25"><span class="lineNum">      25</span>                 : // PLUMED_HEADER_ONLY</span>
+<span id="L26"><span class="lineNum">      26</span>                 : </span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;HostDevice.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &quot;Tools.h&quot;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : #include &lt;cfloat&gt;</span>
+<span id="L30"><span class="lineNum">      30</span>                 : #include &lt;cmath&gt;</span>
+<span id="L31"><span class="lineNum">      31</span>                 : #include &lt;type_traits&gt;</span>
+<span id="L32"><span class="lineNum">      32</span>                 : </span>
+<span id="L33"><span class="lineNum">      33</span>                 : namespace PLMD {</span>
+<span id="L34"><span class="lineNum">      34</span>                 : namespace switchContainers {</span>
+<span id="L35"><span class="lineNum">      35</span>                 : </span>
+<span id="L36"><span class="lineNum">      36</span>                 : /*</span>
+<span id="L37"><span class="lineNum">      37</span>                 : The rational switching functions, for the CPU and for the GPU: SwitchingFunction and</span>
+<span id="L38"><span class="lineNum">      38</span>                 : SwitchingFunctionAccelerable call the functions of this file, and RationalSwitch is a plain copy</span>
+<span id="L39"><span class="lineNum">      39</span>                 : of the parameters that can be used in the loops over the pairs and passed to a GPU.</span>
+<span id="L40"><span class="lineNum">      40</span>                 : </span>
+<span id="L41"><span class="lineNum">      41</span>                 : With x=(r-d0)/r0, the forms are</span>
+<span id="L42"><span class="lineNum">      42</span>                 : - RationalFixed&lt;N&gt;: 1/(1+x^N), with N even and known by the compiler, d0=0</span>
+<span id="L43"><span class="lineNum">      43</span>                 : - RationalGeneral&lt;true&gt;: 1/(1+x^N), that is (1-x^N)/(1-x^M) with M=2N</span>
+<span id="L44"><span class="lineNum">      44</span>                 : - RationalGeneral&lt;false&gt;: (1-x^N)/(1-x^M)</span>
+<span id="L45"><span class="lineNum">      45</span>                 : Each form has</span>
+<span id="L46"><span class="lineNum">      46</span>                 : - value(p,x,dfunc)</span>
+<span id="L47"><span class="lineNum">      47</span>                 : - valueSqr(p,x2,dfunc), a function of x2=x^2 with half the powers (N and M even, d0=0): no square root</span>
+<span id="L48"><span class="lineNum">      48</span>                 : where dfunc is the derivative with respect to the argument. p has the parameters, named as in</span>
+<span id="L49"><span class="lineNum">      49</span>                 : switchContainers::Data.</span>
+<span id="L50"><span class="lineNum">      50</span>                 : */</span>
+<span id="L51"><span class="lineNum">      51</span>                 : </span>
+<span id="L52"><span class="lineNum">      52</span>                 : /// Half width of the window around x=1 where, in double precision, (1-x^N)/(1-x^M) is computed with its second order</span>
+<span id="L53"><span class="lineNum">      53</span>                 : /// Taylor expansion, since the numerator and the denominator go both to zero.</span>
+<span id="L54"><span class="lineNum">      54</span>                 : /// (not numeric_limits, whose functions cannot be called on the GPU)</span>
+<span id="L55"><span class="lineNum">      55</span>                 : inline constexpr double rationalWindow=5.0e10*DBL_EPSILON;</span>
+<span id="L56"><span class="lineNum">      56</span>                 : </span>
+<span id="L57"><span class="lineNum">      57</span>                 : /// z/(1-exp(-z))-1-z/2, which is z^2/12 for small z</span>
+<span id="L58"><span class="lineNum">      58</span>                 : PLUMED_HOST_DEVICE inline float rationalNearOneTerm(const float z) {</span>
+<span id="L59"><span class="lineNum">      59</span>                 :   if(std::fabs(z)&lt;1.0f) {</span>
+<span id="L60"><span class="lineNum">      60</span>                 :     const float z2=z*z;</span>
+<span id="L61"><span class="lineNum">      61</span>                 :     return z2*(1.0f/12.0f-z2*(1.0f/720.0f-z2*(1.0f/30240.0f)));</span>
+<span id="L62"><span class="lineNum">      62</span>                 :   }</span>
+<span id="L63"><span class="lineNum">      63</span>                 :   return z/(-std::expm1(-z))-1.0f-0.5f*z;</span>
+<span id="L64"><span class="lineNum">      64</span>                 : }</span>
+<span id="L65"><span class="lineNum">      65</span>                 : </span>
+<span id="L66"><span class="lineNum">      66</span>                 : /// (1-x^N)/(1-x^M) and its derivative around x=1 in single precision, where no window is good for the expansion and for the</span>
+<span id="L67"><span class="lineNum">      67</span>                 : /// direct formula. With L=log(x) the value is expm1(N*L)/expm1(M*L), and the derivative is the value times</span>
+<span id="L68"><span class="lineNum">      68</span>                 : /// (N-M)/2+(h(N*L)-h(M*L))/L, divided by x, where h is rationalNearOneTerm: nothing is lost in the differences, whatever the powers</span>
+<span id="L69"><span class="lineNum">      69</span>                 : PLUMED_HOST_DEVICE inline float rationalNearOne(const float x, const int N, const int M, float&amp; dfunc) {</span>
+<span id="L70"><span class="lineNum">      70</span>                 :   const float t=x-1.0f;</span>
+<span id="L71"><span class="lineNum">      71</span>                 :   if(t==0.0f) {</span>
+<span id="L72"><span class="lineNum">      72</span>                 :     dfunc=0.5f*N*(N-M)/M;</span>
+<span id="L73"><span class="lineNum">      73</span>                 :     return static_cast&lt;float&gt;(N)/M;</span>
+<span id="L74"><span class="lineNum">      74</span>                 :   }</span>
+<span id="L75"><span class="lineNum">      75</span>                 :   const float L=std::log1p(t);</span>
+<span id="L76"><span class="lineNum">      76</span>                 :   const float result=std::expm1(N*L)/std::expm1(M*L);</span>
+<span id="L77"><span class="lineNum">      77</span>                 :   dfunc=result/x*(0.5f*(N-M)+(rationalNearOneTerm(N*L)-rationalNearOneTerm(M*L))/L);</span>
+<span id="L78"><span class="lineNum">      78</span>                 :   return result;</span>
+<span id="L79"><span class="lineNum">      79</span>                 : }</span>
+<span id="L80"><span class="lineNum">      80</span>                 : </span>
+<span id="L81"><span class="lineNum">      81</span>                 : /// In single precision x^M can overflow where the function is still representable (x^16 at x=256), and the results would be</span>
+<span id="L82"><span class="lineNum">      82</span>                 : /// NaN: beyond x=1 RationalGeneral uses the powers of 1/x. Not in double precision, to keep the results and the speed.</span>
+<span id="L83"><span class="lineNum">      83</span>                 : /// RationalFixed limits x instead, that is faster</span>
+<span id="L84"><span class="lineNum">      84</span>                 : template&lt;typename T&gt;</span>
+<span id="L85"><span class="lineNum">      85</span>                 : PLUMED_HOST_DEVICE constexpr bool rationalInverse(const T x) {</span>
+<span id="L86"><span class="lineNum">      86</span>                 :   if constexpr (std::is_same_v&lt;T,float&gt;) {</span>
+<span id="L87"><span class="lineNum">      87</span>                 :     return x&gt;1.0f;</span>
+<span id="L88"><span class="lineNum">      88</span>                 :   } else {</span>
+<span id="L89"><span class="lineNum">      89</span>                 :     return false;</span>
+<span id="L90"><span class="lineNum">      90</span>                 :   }</span>
+<span id="L91"><span class="lineNum">      91</span>                 : }</span>
+<span id="L92"><span class="lineNum">      92</span>                 : </span>
+<span id="L93"><span class="lineNum">      93</span>                 : template&lt;int N&gt;</span>
+<span id="L94"><span class="lineNum">      94</span>                 : struct RationalFixed {</span>
+<span id="L95"><span class="lineNum">      95</span>                 :   static_assert(N&gt;0 &amp;&amp; N%2==0,&quot;RationalFixed is for even powers&quot;);</span>
+<span id="L96"><span class="lineNum">      96</span>                 :   /// The largest power of two whose power POW is not too large for single precision</span>
+<span id="L97"><span class="lineNum">      97</span>                 :   template&lt;int POW&gt;</span>
+<span id="L98"><span class="lineNum">      98</span>                 :   PLUMED_HOST_DEVICE static constexpr float largest() {</span>
+<span id="L99"><span class="lineNum">      99</span>                 :     float x=1.0f;</span>
+<span id="L100"><span class="lineNum">     100</span>                 :     for(int i=0; i&lt;126/POW; ++i) {</span>
+<span id="L101"><span class="lineNum">     101</span>                 :       x*=2.0f;</span>
+<span id="L102"><span class="lineNum">     102</span>                 :     }</span>
+<span id="L103"><span class="lineNum">     103</span>                 :     return x;</span>
+<span id="L104"><span class="lineNum">     104</span>                 :   }</span>
+<span id="L105"><span class="lineNum">     105</span>                 :   template&lt;int POW,typename T&gt;</span>
+<span id="L106"><span class="lineNum">     106</span> <a href="#L259" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        2550 :   PLUMED_HOST_DEVICE static T compute(T x, T&amp; dfunc) {</span></span>
+<span id="L107"><span class="lineNum">     107</span>                 :     if constexpr (std::is_same_v&lt;T,float&gt;) {</span>
+<span id="L108"><span class="lineNum">     108</span>                 :       // beyond it the value and the derivative are negligible: with the overflow the derivative would be NaN</span>
+<span id="L109"><span class="lineNum">     109</span>                 :       constexpr float limit=largest&lt;POW&gt;();</span>
+<span id="L110"><span class="lineNum">     110</span>                 :       x=(x&gt;limit ? limit : x);</span>
+<span id="L111"><span class="lineNum">     111</span>                 :     }</span>
+<span id="L112"><span class="lineNum">     112</span>                 :     const T xNm1=Tools::fastpow&lt;POW-1&gt;(x);</span>
+<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">       41524498 :     const T result=T(1.0)/(T(1.0)+xNm1*x);</span></span>
+<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">       41524498 :     dfunc=-POW*xNm1*result*result;</span></span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">           2550 :     return result;</span></span>
+<span id="L116"><span class="lineNum">     116</span>                 :   }</span>
+<span id="L117"><span class="lineNum">     117</span>                 :   template&lt;class Parameters,typename T&gt;</span>
+<span id="L118"><span class="lineNum">     118</span>                 :   PLUMED_HOST_DEVICE static T value(const Parameters&amp;, const T x, T&amp; dfunc) {</span>
+<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">           2550 :     return compute&lt;N&gt;(x,dfunc);</span></span>
+<span id="L120"><span class="lineNum">     120</span>                 :   }</span>
+<span id="L121"><span class="lineNum">     121</span>                 :   template&lt;class Parameters,typename T&gt;</span>
+<span id="L122"><span class="lineNum">     122</span>                 :   PLUMED_HOST_DEVICE static T valueSqr(const Parameters&amp;, const T x2, T&amp; dfunc) {</span>
+<span id="L123"><span class="lineNum">     123</span>                 :     return compute&lt;N/2&gt;(x2,dfunc);</span>
+<span id="L124"><span class="lineNum">     124</span>                 :   }</span>
+<span id="L125"><span class="lineNum">     125</span>                 : };</span>
+<span id="L126"><span class="lineNum">     126</span>                 : </span>
+<span id="L127"><span class="lineNum">     127</span>                 : template&lt;bool simplified&gt;</span>
+<span id="L128"><span class="lineNum">     128</span>                 : struct RationalGeneral {</span>
+<span id="L129"><span class="lineNum">     129</span>                 :   /// res1, dfunc1 and secDev1 are the value and the first and second derivatives at x=1</span>
+<span id="L130"><span class="lineNum">     130</span>                 :   template&lt;typename T&gt;</span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">       48645926 :   PLUMED_HOST_DEVICE static T compute(const T x, const int N, const int M,</span></span>
+<span id="L132"><span class="lineNum">     132</span>                 :                                       const T res1, const T dfunc1, const T secDev1, T&amp; dfunc) {</span>
+<span id="L133"><span class="lineNum">     133</span>                 :     if constexpr (simplified) {</span>
+<span id="L134"><span class="lineNum">     134</span>                 :       if(rationalInverse(x)) {</span>
+<span id="L135"><span class="lineNum">     135</span>                 :         const T y=T(1.0)/x;</span>
+<span id="L136"><span class="lineNum">     136</span>                 :         const T yN=Tools::fastpow(y,N);</span>
+<span id="L137"><span class="lineNum">     137</span>                 :         const T iden=T(1.0)/(T(1.0)+yN);</span>
+<span id="L138"><span class="lineNum">     138</span>                 :         const T result=yN*iden;</span>
+<span id="L139"><span class="lineNum">     139</span>                 :         dfunc=-N*y*result*iden;</span>
+<span id="L140"><span class="lineNum">     140</span>                 :         return result;</span>
+<span id="L141"><span class="lineNum">     141</span>                 :       }</span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">       20999673 :       const T xNm1=Tools::fastpow(x,N-1);</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">       20999673 :       const T result=T(1.0)/(T(1.0)+xNm1*x);</span></span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">       20999673 :       dfunc=-N*xNm1*result*result;</span></span>
+<span id="L145"><span class="lineNum">     145</span>                 :       return result;</span>
+<span id="L146"><span class="lineNum">     146</span>                 :     } else {</span>
+<span id="L147"><span class="lineNum">     147</span>                 :       if constexpr (std::is_same_v&lt;T,float&gt;) {</span>
+<span id="L148"><span class="lineNum">     148</span>                 :         // the errors of the direct formula at the border of this region are less than 2e-4</span>
+<span id="L149"><span class="lineNum">     149</span>                 :         if(std::fabs(x-1.0f)*(50+(N&gt;M ? N : M))&lt;1.0f) {</span>
+<span id="L150"><span class="lineNum">     150</span>                 :           return rationalNearOne(x,N,M,dfunc);</span>
+<span id="L151"><span class="lineNum">     151</span>                 :         }</span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">       27646253 :       } else if(x&gt;T(1.0)-rationalWindow &amp;&amp; x&lt;T(1.0)+rationalWindow) {</span></span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">             27 :         const T t=x-T(1.0);</span></span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">             27 :         dfunc=dfunc1+t*secDev1;</span></span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">             27 :         return res1+t*(dfunc1+T(0.5)*t*secDev1);</span></span>
+<span id="L156"><span class="lineNum">     156</span>                 :       }</span>
+<span id="L157"><span class="lineNum">     157</span>                 :       if(rationalInverse(x)) {</span>
+<span id="L158"><span class="lineNum">     158</span>                 :         const T y=T(1.0)/x;</span>
+<span id="L159"><span class="lineNum">     159</span>                 :         const T yN=Tools::fastpow(y,N);</span>
+<span id="L160"><span class="lineNum">     160</span>                 :         const T yMmN=Tools::fastpow(y,M-N);</span>
+<span id="L161"><span class="lineNum">     161</span>                 :         const T iden=T(1.0)/(T(1.0)-yN*yMmN);</span>
+<span id="L162"><span class="lineNum">     162</span>                 :         const T result=yMmN*(T(1.0)-yN)*iden;</span>
+<span id="L163"><span class="lineNum">     163</span>                 :         dfunc=(N*yMmN-M*result)*y*iden;</span>
+<span id="L164"><span class="lineNum">     164</span>                 :         return result;</span>
+<span id="L165"><span class="lineNum">     165</span>                 :       }</span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">       27646226 :       const T xNm1=Tools::fastpow(x,N-1);</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">       27646226 :       const T xMm1=Tools::fastpow(x,M-1);</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">       27646226 :       const T num=T(1.0)-xNm1*x;</span></span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">       27646226 :       const T iden=T(1.0)/(T(1.0)-xMm1*x);</span></span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">       27646226 :       const T result=num*iden;</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">       27646226 :       dfunc=((M*result*xMm1)-(N*xNm1))*iden;</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">       27646226 :       return result;</span></span>
+<span id="L173"><span class="lineNum">     173</span>                 :     }</span>
+<span id="L174"><span class="lineNum">     174</span>                 :   }</span>
+<span id="L175"><span class="lineNum">     175</span>                 :   template&lt;class Parameters,typename T&gt;</span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">       48640087 :   PLUMED_HOST_DEVICE static T value(const Parameters&amp; p, const T x, T&amp; dfunc) {</span></span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">       48640087 :     return compute(x,p.nn,p.mm,p.preRes,p.preDfunc,p.preSecDev,dfunc);</span></span>
+<span id="L178"><span class="lineNum">     178</span>                 :   }</span>
+<span id="L179"><span class="lineNum">     179</span>                 :   template&lt;class Parameters,typename T&gt;</span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">           7064 :   PLUMED_HOST_DEVICE static T valueSqr(const Parameters&amp; p, const T x2, T&amp; dfunc) {</span></span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">           7064 :     return compute(x2,p.nnf,p.mmf,p.preRes,p.preDfuncF,p.preSecDevF,dfunc);</span></span>
+<span id="L182"><span class="lineNum">     182</span>                 :   }</span>
+<span id="L183"><span class="lineNum">     183</span>                 : };</span>
+<span id="L184"><span class="lineNum">     184</span>                 : </span>
+<span id="L185"><span class="lineNum">     185</span>                 : /// The switching function, with d0, dmax and the stretch, at a distance.</span>
+<span id="L186"><span class="lineNum">     186</span>                 : /// As in SwitchingFunction, dfunc is the derivative divided by the distance</span>
+<span id="L187"><span class="lineNum">     187</span>                 : template&lt;class Form,class Parameters,typename T&gt;</span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">       72395498 : PLUMED_HOST_DEVICE inline T rationalCalculate(const Parameters&amp; p, const T distance, T&amp; dfunc) {</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">       72395498 :   dfunc=T(0.0);</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">       72395498 :   if(distance&gt;p.dmax) {</span></span>
+<span id="L191"><span class="lineNum">     191</span>                 :     return T(0.0);</span>
+<span id="L192"><span class="lineNum">     192</span>                 :   }</span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">       72381335 :   const T x=(distance-p.d0)*p.invr0;</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">       72381335 :   if(!(x&gt;T(0.0))) {</span></span>
+<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">        1052218 :     return p.stretch+p.shift;</span></span>
+<span id="L196"><span class="lineNum">     196</span>                 :   }</span>
+<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">       48640087 :   const T result=Form::value(p,x,dfunc);</span></span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">       71329117 :   dfunc*=p.stretch;</span></span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">       71329117 :   dfunc*=p.invr0;</span></span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">       71329117 :   dfunc/=distance;</span></span>
+<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">       71329117 :   return result*p.stretch+p.shift;</span></span>
+<span id="L202"><span class="lineNum">     202</span>                 : }</span>
+<span id="L203"><span class="lineNum">     203</span>                 : </span>
+<span id="L204"><span class="lineNum">     204</span>                 : /// The same from the square of the distance, without the square root (only with even powers and d0=0)</span>
+<span id="L205"><span class="lineNum">     205</span>                 : template&lt;class Form,class Parameters,typename T&gt;</span>
+<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">       18844885 : PLUMED_HOST_DEVICE inline T rationalCalculateSqr(const Parameters&amp; p, const T distance2, T&amp; dfunc) {</span></span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">       18844885 :   dfunc=T(0.0);</span></span>
+<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">       18844885 :   if(!(distance2&lt;=p.dmax_2)) {</span></span>
+<span id="L209"><span class="lineNum">     209</span>                 :     return T(0.0);</span>
+<span id="L210"><span class="lineNum">     210</span>                 :   }</span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">       18842532 :   const T result=Form::valueSqr(p,distance2*p.invr0_2,dfunc);</span></span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">       18842532 :   dfunc*=2*p.invr0_2;</span></span>
+<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">       18842532 :   dfunc*=p.stretch;</span></span>
+<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">       18842532 :   return result*p.stretch+p.shift;</span></span>
+<span id="L215"><span class="lineNum">     215</span>                 : }</span>
+<span id="L216"><span class="lineNum">     216</span>                 : </span>
+<span id="L217"><span class="lineNum">     217</span>                 : /// A rational switching function as plain data, made by SwitchingFunction::getRational</span>
+<span id="L218"><span class="lineNum">     218</span>                 : template&lt;typename T&gt;</span>
+<span id="L219"><span class="lineNum">     219</span>                 : struct RationalSwitch {</span>
+<span id="L220"><span class="lineNum">     220</span>                 :   T d0=0.0;</span>
+<span id="L221"><span class="lineNum">     221</span>                 :   T dmax=0.0;</span>
+<span id="L222"><span class="lineNum">     222</span>                 :   T dmax_2=0.0;</span>
+<span id="L223"><span class="lineNum">     223</span>                 :   T invr0=0.0;</span>
+<span id="L224"><span class="lineNum">     224</span>                 :   T invr0_2=0.0;</span>
+<span id="L225"><span class="lineNum">     225</span>                 :   T stretch=1.0;</span>
+<span id="L226"><span class="lineNum">     226</span>                 :   T shift=0.0;</span>
+<span id="L227"><span class="lineNum">     227</span>                 :   T preRes=0.0;</span>
+<span id="L228"><span class="lineNum">     228</span>                 :   T preDfunc=0.0;</span>
+<span id="L229"><span class="lineNum">     229</span>                 :   T preSecDev=0.0;</span>
+<span id="L230"><span class="lineNum">     230</span>                 :   T preDfuncF=0.0;</span>
+<span id="L231"><span class="lineNum">     231</span>                 :   T preSecDevF=0.0;</span>
+<span id="L232"><span class="lineNum">     232</span>                 :   int nn=6;</span>
+<span id="L233"><span class="lineNum">     233</span>                 :   int mm=12;</span>
+<span id="L234"><span class="lineNum">     234</span>                 :   int nnf=3;</span>
+<span id="L235"><span class="lineNum">     235</span>                 :   int mmf=6;</span>
+<span id="L236"><span class="lineNum">     236</span>                 :   /// N if the form is RationalFixed&lt;N&gt;, otherwise zero</span>
+<span id="L237"><span class="lineNum">     237</span>                 :   int fixedPower=0;</span>
+<span id="L238"><span class="lineNum">     238</span>                 :   /// M=2N</span>
+<span id="L239"><span class="lineNum">     239</span>                 :   bool simplified=false;</span>
+<span id="L240"><span class="lineNum">     240</span>                 :   /// even powers and d0=0: computed from the square of the distance</span>
+<span id="L241"><span class="lineNum">     241</span>                 :   bool fast=false;</span>
+<span id="L242"><span class="lineNum">     242</span>                 : </span>
+<span id="L243"><span class="lineNum">     243</span>                 :   /// The same function in another precision</span>
+<span id="L244"><span class="lineNum">     244</span>                 :   template&lt;typename U&gt;</span>
+<span id="L245"><span class="lineNum">     245</span>                 :   RationalSwitch&lt;U&gt; convert() const {</span>
+<span id="L246"><span class="lineNum">     246</span>                 :     return {U(d0),U(dmax),U(dmax_2),U(invr0),U(invr0_2),U(stretch),U(shift),</span>
+<span id="L247"><span class="lineNum">     247</span>                 :             U(preRes),U(preDfunc),U(preSecDev),U(preDfuncF),U(preSecDevF),</span>
+<span id="L248"><span class="lineNum">     248</span>                 :             nn,mm,nnf,mmf,fixedPower,simplified,fast};</span>
+<span id="L249"><span class="lineNum">     249</span>                 :   }</span>
+<span id="L250"><span class="lineNum">     250</span>                 : </span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">       15442827 :   PLUMED_HOST_DEVICE T calculateSqr(const T distance2, T&amp; dfunc) const {</span></span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">       15442827 :     switch(fixedPower) {</span></span>
+<span id="L253"><span class="lineNum">     253</span> <a href="#L261" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     case 12:</span></span>
+<span id="L254"><span class="lineNum">     254</span> <span class="tlaUNC">              0 :       return rationalCalculateSqr&lt;RationalFixed&lt;12&gt;&gt;(*this,distance2,dfunc);</span></span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaUNC">              0 :     case 10:</span></span>
+<span id="L256"><span class="lineNum">     256</span> <span class="tlaUNC">              0 :       return rationalCalculateSqr&lt;RationalFixed&lt;10&gt;&gt;(*this,distance2,dfunc);</span></span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaUNC">              0 :     case 8:</span></span>
+<span id="L258"><span class="lineNum">     258</span> <span class="tlaUNC">              0 :       return rationalCalculateSqr&lt;RationalFixed&lt;8&gt;&gt;(*this,distance2,dfunc);</span></span>
+<span id="L259"><span class="lineNum">     259</span> <a href="#L268" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">    14194593 :     case 6:</span></span>
+<span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">       14194593 :       return rationalCalculateSqr&lt;RationalFixed&lt;6&gt;&gt;(*this,distance2,dfunc);</span></span>
+<span id="L261"><span class="lineNum">     261</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     case 4:</span></span>
+<span id="L262"><span class="lineNum">     262</span> <span class="tlaUNC">              0 :       return rationalCalculateSqr&lt;RationalFixed&lt;4&gt;&gt;(*this,distance2,dfunc);</span></span>
+<span id="L263"><span class="lineNum">     263</span> <span class="tlaUNC">              0 :     case 2:</span></span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaUNC">              0 :       return rationalCalculateSqr&lt;RationalFixed&lt;2&gt;&gt;(*this,distance2,dfunc);</span></span>
+<span id="L265"><span class="lineNum">     265</span>                 :     default:</span>
+<span id="L266"><span class="lineNum">     266</span>                 :       break;</span>
+<span id="L267"><span class="lineNum">     267</span>                 :     }</span>
+<span id="L268"><span class="lineNum">     268</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">     1248234 :     if(fast) {</span></span>
+<span id="L269"><span class="lineNum">     269</span> <span class="tlaGNC">             54 :       return simplified ? rationalCalculateSqr&lt;RationalGeneral&lt;true&gt;&gt;(*this,distance2,dfunc)</span></span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">             54 :              : rationalCalculateSqr&lt;RationalGeneral&lt;false&gt;&gt;(*this,distance2,dfunc);</span></span>
+<span id="L271"><span class="lineNum">     271</span>                 :     }</span>
+<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">        1248180 :     const T distance=std::sqrt(distance2);</span></span>
+<span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">        1248180 :     return simplified ? rationalCalculate&lt;RationalGeneral&lt;true&gt;&gt;(*this,distance,dfunc)</span></span>
+<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">             54 :            : rationalCalculate&lt;RationalGeneral&lt;false&gt;&gt;(*this,distance,dfunc);</span></span>
+<span id="L275"><span class="lineNum">     275</span>                 :   }</span>
+<span id="L276"><span class="lineNum">     276</span>                 : };</span>
+<span id="L277"><span class="lineNum">     277</span>                 : </span>
+<span id="L278"><span class="lineNum">     278</span>                 : } // namespace switchContainers</span>
+<span id="L279"><span class="lineNum">     279</span>                 : } // namespace PLMD</span>
+<span id="L280"><span class="lineNum">     280</span>                 : </span>
+<span id="L281"><span class="lineNum">     281</span>                 : #endif</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

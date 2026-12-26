@@ -1,0 +1,285 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+<meta name="robots" content="noindex">
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - opes/ECVcustom.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory opes">opes</a> - ECVcustom.cpp<span style="font-size: 80%;"> (source / <a href="ECVcustom.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryMed">89.7&nbsp;%</td>
+            <td class="headerCovTableEntry">78</td>
+            <td class="headerCovTableEntry"><a href="#L78" title="goto first Hit line">70</a></td>
+            <td class="headerCovTableEntry"><a href="#L81" title="goto first Missed line">8</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-26 11:16:55</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">90.0&nbsp;%</td>
+            <td class="headerCovTableEntry">10</td>
+            <td class="headerCovTableEntry">9</td>
+            <td class="headerCovTableEntry">1</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2020-2021 of Michele Invernizzi.</span>
+<span id="L3"><span class="lineNum">       3</span>                 : </span>
+<span id="L4"><span class="lineNum">       4</span>                 :    This file is part of the OPES plumed module.</span>
+<span id="L5"><span class="lineNum">       5</span>                 : </span>
+<span id="L6"><span class="lineNum">       6</span>                 :    The OPES plumed module is free software: you can redistribute it and/or modify</span>
+<span id="L7"><span class="lineNum">       7</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L8"><span class="lineNum">       8</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L9"><span class="lineNum">       9</span>                 :    (at your option) any later version.</span>
+<span id="L10"><span class="lineNum">      10</span>                 : </span>
+<span id="L11"><span class="lineNum">      11</span>                 :    The OPES plumed module is distributed in the hope that it will be useful,</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L13"><span class="lineNum">      13</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L14"><span class="lineNum">      14</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L15"><span class="lineNum">      15</span>                 : </span>
+<span id="L16"><span class="lineNum">      16</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L19"><span class="lineNum">      19</span>                 : #include &quot;ExpansionCVs.h&quot;</span>
+<span id="L20"><span class="lineNum">      20</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L21"><span class="lineNum">      21</span>                 : </span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &lt;algorithm&gt;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : </span>
+<span id="L24"><span class="lineNum">      24</span>                 : namespace PLMD {</span>
+<span id="L25"><span class="lineNum">      25</span>                 : namespace opes {</span>
+<span id="L26"><span class="lineNum">      26</span>                 : </span>
+<span id="L27"><span class="lineNum">      27</span>                 : //+PLUMEDOC OPES_EXPANSION_CV ECV_CUSTOM</span>
+<span id="L28"><span class="lineNum">      28</span>                 : /*</span>
+<span id="L29"><span class="lineNum">      29</span>                 : Use some given CVs as a set of expansion collective variables (ECVs).</span>
+<span id="L30"><span class="lineNum">      30</span>                 : </span>
+<span id="L31"><span class="lineNum">      31</span>                 : This can be useful e.g. for quickly testing new ECVs, but from a performance point of view it is probably better to implement a new ECV class.</span>
+<span id="L32"><span class="lineNum">      32</span>                 : </span>
+<span id="L33"><span class="lineNum">      33</span>                 : By default the ARGs are expeted to be energies, $\Delta U_i$, and are then multiplied by the inverse temperature $\beta$</span>
+<span id="L34"><span class="lineNum">      34</span>                 : </span>
+<span id="L35"><span class="lineNum">      35</span>                 : $$</span>
+<span id="L36"><span class="lineNum">      36</span>                 :   \Delta u_i=\beta \Delta U_i\, .</span>
+<span id="L37"><span class="lineNum">      37</span>                 : $$</span>
+<span id="L38"><span class="lineNum">      38</span>                 : </span>
+<span id="L39"><span class="lineNum">      39</span>                 : Use the DIMENSIONLESS flag to avoid this multiplication.</span>
+<span id="L40"><span class="lineNum">      40</span>                 : </span>
+<span id="L41"><span class="lineNum">      41</span>                 : The flag ADD_P0 adds also the unbiased distribution to the target.</span>
+<span id="L42"><span class="lineNum">      42</span>                 : It is possible to specify a BARRIER as in [ECV_UMBRELLAS_LINE](ECV_UMBRELLAS_LINE.md), to avoid a too high initial bias.</span>
+<span id="L43"><span class="lineNum">      43</span>                 : If you do not set it, the initial guess for these ECVs is not limited, even if they are combined with umbrellas that have a BARRIER.</span>
+<span id="L44"><span class="lineNum">      44</span>                 : </span>
+<span id="L45"><span class="lineNum">      45</span>                 : ## Examples</span>
+<span id="L46"><span class="lineNum">      46</span>                 : </span>
+<span id="L47"><span class="lineNum">      47</span>                 : ```plumed</span>
+<span id="L48"><span class="lineNum">      48</span>                 : ene: ENERGY</span>
+<span id="L49"><span class="lineNum">      49</span>                 : t1: CUSTOM PERIODIC=NO ARG=ene FUNC=(300/500-1)*x</span>
+<span id="L50"><span class="lineNum">      50</span>                 : t2: CUSTOM PERIODIC=NO ARG=ene FUNC=(300/1000-1)*x</span>
+<span id="L51"><span class="lineNum">      51</span>                 : ecv: ECV_CUSTOM ARG=t1,t2 TEMP=300 ADD_P0</span>
+<span id="L52"><span class="lineNum">      52</span>                 : opes: OPES_EXPANDED ARG=ecv.* PACE=500</span>
+<span id="L53"><span class="lineNum">      53</span>                 : ```</span>
+<span id="L54"><span class="lineNum">      54</span>                 : </span>
+<span id="L55"><span class="lineNum">      55</span>                 : It is equivalent to the following:</span>
+<span id="L56"><span class="lineNum">      56</span>                 : </span>
+<span id="L57"><span class="lineNum">      57</span>                 : ```plumed</span>
+<span id="L58"><span class="lineNum">      58</span>                 : ene: ENERGY</span>
+<span id="L59"><span class="lineNum">      59</span>                 : ecv: ECV_MULTITHERMAL ARG=ene TEMP=300 TEMP_SET_ALL=300,500,1000</span>
+<span id="L60"><span class="lineNum">      60</span>                 : opes: OPES_EXPANDED ARG=ecv.* PACE=500</span>
+<span id="L61"><span class="lineNum">      61</span>                 : ```</span>
+<span id="L62"><span class="lineNum">      62</span>                 : </span>
+<span id="L63"><span class="lineNum">      63</span>                 : */</span>
+<span id="L64"><span class="lineNum">      64</span>                 : //+ENDPLUMEDOC</span>
+<span id="L65"><span class="lineNum">      65</span>                 : </span>
+<span id="L66"><span class="lineNum">      66</span>                 : class ECVcustom :</span>
+<span id="L67"><span class="lineNum">      67</span>                 :   public ExpansionCVs {</span>
+<span id="L68"><span class="lineNum">      68</span>                 : private:</span>
+<span id="L69"><span class="lineNum">      69</span>                 :   unsigned P0_contribution_;</span>
+<span id="L70"><span class="lineNum">      70</span>                 :   double barrier_;</span>
+<span id="L71"><span class="lineNum">      71</span>                 :   double beta0_;</span>
+<span id="L72"><span class="lineNum">      72</span>                 : </span>
+<span id="L73"><span class="lineNum">      73</span>                 : public:</span>
+<span id="L74"><span class="lineNum">      74</span>                 :   explicit ECVcustom(const ActionOptions&amp;);</span>
+<span id="L75"><span class="lineNum">      75</span>                 :   static void registerKeywords(Keywords&amp; keys);</span>
+<span id="L76"><span class="lineNum">      76</span>                 :   void calculateDeltaU(const ExpansionStates&amp;,const unsigned,const unsigned,const double*,double*) const override;</span>
+<span id="L77"><span class="lineNum">      77</span>                 :   void addForces(const ExpansionStates&amp;,const unsigned,const unsigned,const double*,const double*,double*) const override;</span>
+<span id="L78"><span class="lineNum">      78</span> <a href="#L91" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           9 :   bool hasBarrier() const override { //the ARGs could be anything, so the initial DeltaFs are limited only if requested</span></span>
+<span id="L79"><span class="lineNum">      79</span> <span class="tlaGNC">              9 :     return barrier_!=std::numeric_limits&lt;double&gt;::infinity();</span></span>
+<span id="L80"><span class="lineNum">      80</span>                 :   };</span>
+<span id="L81"><span class="lineNum">      81</span> <a href="#L107" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   double getBarrier() const override {</span></span>
+<span id="L82"><span class="lineNum">      82</span> <span class="tlaUNC">              0 :     return barrier_*beta0_;</span></span>
+<span id="L83"><span class="lineNum">      83</span>                 :   };</span>
+<span id="L84"><span class="lineNum">      84</span>                 :   std::vector&lt;std::string&gt; getLambdas(const bool) const override;</span>
+<span id="L85"><span class="lineNum">      85</span>                 :   void initECVs_observ(const std::vector&lt;double&gt;&amp;,const unsigned,const unsigned) override;</span>
+<span id="L86"><span class="lineNum">      86</span>                 :   void initECVs_restart(const std::vector&lt;std::string&gt;&amp;) override;</span>
+<span id="L87"><span class="lineNum">      87</span>                 : };</span>
+<span id="L88"><span class="lineNum">      88</span>                 : </span>
+<span id="L89"><span class="lineNum">      89</span>                 : PLUMED_REGISTER_ACTION(ECVcustom,&quot;ECV_CUSTOM&quot;)</span>
+<span id="L90"><span class="lineNum">      90</span>                 : </span>
+<span id="L91"><span class="lineNum">      91</span> <a href="#L111" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          32 : void ECVcustom::registerKeywords(Keywords&amp; keys) {</span></span>
+<span id="L92"><span class="lineNum">      92</span> <span class="tlaGNC">             32 :   ExpansionCVs::registerKeywords(keys);</span></span>
+<span id="L93"><span class="lineNum">      93</span> <span class="tlaGNC">             64 :   keys.addInputKeyword(&quot;compulsory&quot;,&quot;ARG&quot;,&quot;scalar&quot;,&quot;the labels of the single ECVs. Delta U_i, in energy units&quot;);</span></span>
+<span id="L94"><span class="lineNum">      94</span> <span class="tlaGNC">             32 :   keys.addFlag(&quot;ADD_P0&quot;,false,&quot;add the unbiased Boltzmann distribution to the target distribution, to make sure to sample it&quot;);</span></span>
+<span id="L95"><span class="lineNum">      95</span> <span class="tlaGNC">             32 :   keys.addFlag(&quot;DIMENSIONLESS&quot;,false,&quot;consider ARG as dimensionless rather than an energy, thus do not multiply it by beta&quot;);</span></span>
+<span id="L96"><span class="lineNum">      96</span> <span class="tlaGNC">             32 :   keys.add(&quot;optional&quot;,&quot;BARRIER&quot;,&quot;a guess of the free energy barrier to be overcome (better to stay higher than lower). It limits the total initial bias, thus it must be the same for all the ECVs with a BARRIER used by the same OPES_EXPANDED&quot;);</span></span>
+<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">             32 : }</span></span>
+<span id="L98"><span class="lineNum">      98</span>                 : </span>
+<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">              6 : ECVcustom::ECVcustom(const ActionOptions&amp;ao)</span></span>
+<span id="L100"><span class="lineNum">     100</span>                 :   : Action(ao)</span>
+<span id="L101"><span class="lineNum">     101</span>                 :   , ExpansionCVs(ao)</span>
+<span id="L102"><span class="lineNum">     102</span> <span class="tlaGNC">              6 :   , beta0_(1./kbt_) {</span></span>
+<span id="L103"><span class="lineNum">     103</span>                 : //set beta0_</span>
+<span id="L104"><span class="lineNum">     104</span>                 :   bool dimensionless;</span>
+<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">              6 :   parseFlag(&quot;DIMENSIONLESS&quot;,dimensionless);</span></span>
+<span id="L106"><span class="lineNum">     106</span> <span class="tlaGNC">              6 :   if(dimensionless) {</span></span>
+<span id="L107"><span class="lineNum">     107</span> <a href="#L130" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     beta0_=1;</span></span>
+<span id="L108"><span class="lineNum">     108</span>                 :   }</span>
+<span id="L109"><span class="lineNum">     109</span>                 : </span>
+<span id="L110"><span class="lineNum">     110</span>                 : //set P0_contribution_</span>
+<span id="L111"><span class="lineNum">     111</span> <a href="#L132" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           6 :   bool add_P0=false;</span></span>
+<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">              6 :   parseFlag(&quot;ADD_P0&quot;,add_P0);</span></span>
+<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">              6 :   if(add_P0) {</span></span>
+<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">              2 :     P0_contribution_=1;</span></span>
+<span id="L115"><span class="lineNum">     115</span>                 :   } else {</span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">              4 :     P0_contribution_=0;</span></span>
+<span id="L117"><span class="lineNum">     117</span>                 :   }</span>
+<span id="L118"><span class="lineNum">     118</span>                 : </span>
+<span id="L119"><span class="lineNum">     119</span>                 : //set barrier_</span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">              6 :   barrier_=std::numeric_limits&lt;double&gt;::infinity();</span></span>
+<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">              6 :   parse(&quot;BARRIER&quot;,barrier_);</span></span>
+<span id="L122"><span class="lineNum">     122</span>                 : </span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">              6 :   checkRead();</span></span>
+<span id="L124"><span class="lineNum">     124</span>                 : </span>
+<span id="L125"><span class="lineNum">     125</span>                 : //set ECVs stuff</span>
+<span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">              6 :   states_.size=getNumberOfArguments()+P0_contribution_; //one for each ARG, no parameters are needed</span></span>
+<span id="L127"><span class="lineNum">     127</span>                 : </span>
+<span id="L128"><span class="lineNum">     128</span>                 : //print some info</span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">              6 :   if(dimensionless) {</span></span>
+<span id="L130"><span class="lineNum">     130</span> <a href="#L133" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     log.printf(&quot; -- DIMENSIONLESS: the ARG is not multiplied by beta\n&quot;);</span></span>
+<span id="L131"><span class="lineNum">     131</span>                 :   }</span>
+<span id="L132"><span class="lineNum">     132</span> <a href="#L138" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           6 :   if(barrier_!=std::numeric_limits&lt;double&gt;::infinity()) {</span></span>
+<span id="L133"><span class="lineNum">     133</span> <a href="#L191" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     log.printf(&quot;  guess for free energy BARRIER = %g\n&quot;,barrier_);</span></span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaUNC">              0 :     if(dimensionless) {</span></span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaUNC">              0 :       log.printf(&quot;    also the BARRIER is considered to be DIMENSIONLESS\n&quot;);</span></span>
+<span id="L136"><span class="lineNum">     136</span>                 :     }</span>
+<span id="L137"><span class="lineNum">     137</span>                 :   }</span>
+<span id="L138"><span class="lineNum">     138</span> <a href="#L193" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           6 :   if(P0_contribution_==1) {</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">              2 :     log.printf(&quot; -- ADD_P0: the target includes also the unbiased probability itself\n&quot;);</span></span>
+<span id="L140"><span class="lineNum">     140</span>                 :   }</span>
+<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">              6 : }</span></span>
+<span id="L142"><span class="lineNum">     142</span>                 : </span>
+<span id="L143"><span class="lineNum">     143</span>                 : //each state depends on a single ARG, and it does not support the neighbor list, thus the states are always all of them</span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">            393 : void ECVcustom::calculateDeltaU(const ExpansionStates&amp;,const unsigned begin,const unsigned end,const double* cv,double* deltaU) const {</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">           1310 :   for(unsigned k=begin; k&lt;end; k++) {</span></span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">            917 :     deltaU[k]=k&lt;P0_contribution_?0.:beta0_*cv[k-P0_contribution_];</span></span>
+<span id="L147"><span class="lineNum">     147</span>                 :   }</span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">            393 : }</span></span>
+<span id="L149"><span class="lineNum">     149</span>                 : </span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">            243 : void ECVcustom::addForces(const ExpansionStates&amp;,const unsigned begin,const unsigned end,const double*,const double* weight,double* force) const {</span></span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">            810 :   for(unsigned k=std::max(begin,P0_contribution_); k&lt;end; k++) {</span></span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">            486 :     force[k-P0_contribution_]-=beta0_*weight[k];</span></span>
+<span id="L153"><span class="lineNum">     153</span>                 :   }</span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">            243 : }</span></span>
+<span id="L155"><span class="lineNum">     155</span>                 : </span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">              9 : std::vector&lt;std::string&gt; ECVcustom::getLambdas(const bool) const { //always unique</span></span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">              9 :   std::vector&lt;std::string&gt; lambdas(states_.size);</span></span>
+<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">              9 :   if(P0_contribution_==1) {</span></span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">              3 :     std::ostringstream subs;</span></span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">              3 :     subs&lt;&lt;&quot;P0&quot;;</span></span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">              6 :     for(unsigned j=1; j&lt;getNumberOfArguments(); j++) {</span></span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">              3 :       subs&lt;&lt;&quot;_P0&quot;;</span></span>
+<span id="L163"><span class="lineNum">     163</span>                 :     }</span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">              3 :     lambdas[0]=subs.str();</span></span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">              3 :   }</span></span>
+<span id="L166"><span class="lineNum">     166</span>                 :   //the lambdas are the ARG names, with '_' replaced, since it separates the lambdas of different CVs</span>
+<span id="L167"><span class="lineNum">     167</span>                 :   //the getLambdas method is const, so it complains if one tries to access a non-const pointer, hence the const_cast</span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">             18 :   auto argName=[this](unsigned j) {</span></span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">             18 :     std::string name=const_cast&lt;ECVcustom *&gt;(this)-&gt;getPntrToArgument(j)-&gt;getName();</span></span>
+<span id="L170"><span class="lineNum">     170</span>                 :     std::replace(name.begin(),name.end(),'_','-');</span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">             18 :     return name;</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">              9 :   };</span></span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">             27 :   for(unsigned k=P0_contribution_; k&lt;states_.size; k++) {</span></span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">             18 :     const unsigned kk=k-P0_contribution_;</span></span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">             18 :     std::ostringstream subs;</span></span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">             18 :     if(kk==0) {</span></span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">             18 :       subs&lt;&lt;argName(kk);</span></span>
+<span id="L178"><span class="lineNum">     178</span>                 :     } else {</span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">              9 :       subs&lt;&lt;&quot;NaN&quot;;</span></span>
+<span id="L180"><span class="lineNum">     180</span>                 :     }</span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">             36 :     for(unsigned j=1; j&lt;getNumberOfArguments(); j++) {</span></span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">             18 :       if(kk==j) {</span></span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">             18 :         subs&lt;&lt;&quot;_&quot;&lt;&lt;argName(kk);</span></span>
+<span id="L184"><span class="lineNum">     184</span>                 :       } else {</span>
+<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">              9 :         subs&lt;&lt;&quot;_NaN&quot;;</span></span>
+<span id="L186"><span class="lineNum">     186</span>                 :       }</span>
+<span id="L187"><span class="lineNum">     187</span>                 :     }</span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">             18 :     lambdas[k]=subs.str();</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">             18 :   }</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">              9 :   return lambdas;</span></span>
+<span id="L191"><span class="lineNum">     191</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 : }</span></span>
+<span id="L192"><span class="lineNum">     192</span>                 : </span>
+<span id="L193"><span class="lineNum">     193</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           3 : void ECVcustom::initECVs_observ(const std::vector&lt;double&gt;&amp;,const unsigned,const unsigned) {</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">              3 :   setReady();</span></span>
+<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">              3 :   log.printf(&quot;  *%4u ECVs for %s\n&quot;,states_.size,getName().c_str());</span></span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">              3 : }</span></span>
+<span id="L197"><span class="lineNum">     197</span>                 : </span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">              3 : void ECVcustom::initECVs_restart(const std::vector&lt;std::string&gt;&amp; lambdas) {</span></span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">              3 :   checkLambdas(lambdas);</span></span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">              3 :   setReady();</span></span>
+<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">              3 :   log.printf(&quot;  *%4u ECVs for %s\n&quot;,states_.size,getName().c_str());</span></span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">              3 : }</span></span>
+<span id="L203"><span class="lineNum">     203</span>                 : </span>
+<span id="L204"><span class="lineNum">     204</span>                 : }</span>
+<span id="L205"><span class="lineNum">     205</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>
